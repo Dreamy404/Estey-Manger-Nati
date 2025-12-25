@@ -74,5 +74,10 @@ public class TxtFormatter implements Formatter{
     public String recentEntriesLineFormat() {
         return "%s  %-12s %10s  %s\n";
     }
+
+    @Override
+    public String getFormat() {
+        return "Text";
+    }
     
 }

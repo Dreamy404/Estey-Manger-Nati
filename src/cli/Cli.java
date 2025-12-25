@@ -2,6 +2,10 @@ package cli;
 
 import java.util.Scanner;
 
+import io.ReportWriter;
+import io.FormatterFactory.HTMLFormatterFactory;
+import io.FormatterFactory.TxtFormatterFactory;
+
 /**
  * Command-line interface for BudgetBuddy.
  * Reads user input and dispatches commands to the CommandHandler.
@@ -94,9 +98,9 @@ public class Cli {
                     String outputPath = parts[2];
                     
                     if (exportType.equals("txt")) {
-                        commandHandler.handleExportTxt(outputPath);
+                        commandHandler.handleExport(outputPath,new TxtFormatterFactory().creatFormatter());
                     } else if (exportType.equals("html")) {
-                        commandHandler.handleExportHtml(outputPath);
+                        commandHandler.handleExport(outputPath,new HTMLFormatterFactory().createFormatter());
                     } else {
                         System.err.println("Unknown export type: " + exportType);
                     }

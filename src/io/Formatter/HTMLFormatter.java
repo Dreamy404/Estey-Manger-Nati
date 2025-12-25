@@ -72,4 +72,9 @@ public class HTMLFormatter implements Formatter{
         int barWidth = (int) Math.round((value * 200) / maxValue);
         return String.format("<div class=\"bar\" style=\"width: %dpx;\"></div>", barWidth);
     }
+
+    @Override
+    public String getFormat() {
+        return "HTML";
+    }
 }

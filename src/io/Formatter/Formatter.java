@@ -14,4 +14,5 @@ public interface Formatter {
     String recentEntriesLineFormat();
     String footer();
     String bar(double value, double maxValue);
+    String getFormat();
 }

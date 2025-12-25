@@ -1,15 +1,13 @@
 package cli;
 
 import io.CsvLoader;
-import io.HtmlReportWriter;
 import io.ReportWriter;
-import io.TxtReportWriter;
+import io.Formatter.Formatter;
 import model.Expense;
 import service.ExpenseRepository;
 import service.Summarizer;
 import util.DateUtils;
 import util.TextUtils;
-
 import java.io.IOException;
 import java.time.YearMonth;
 import java.util.List;
@@ -154,48 +152,19 @@ public class CommandHandler {
      * Exports a  report.
      *
      * @param outputPath the output file path
-     * @param writer the appropriate report writer class
+     * @param fromatter the appropriate fromatter class
      */
 
-    public void handleExport(String outputPath,ReportWriter writer){
+    public void handleExport(String outputPath,Formatter formatter){
         try {
+            ReportWriter writer=new ReportWriter(formatter);
             writer.writeReport(outputPath, mainRepository);
         } catch (IOException e) {
             System.err.println("Error writing report: " + e.getMessage());
         }
     }
 
-    /**
-     * Exports a text report.
-     *
-     * @param outputPath the output file path
-     */
-    public void handleExportTxt(String outputPath) {
-        try {
-            TxtReportWriter writer = new TxtReportWriter();
-
-            writer.writeReport(outputPath, mainRepository);
-        } catch (IOException e) {
-            System.err.println("Error writing report: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Exports an HTML report.
-     *
-     * @param outputPath the output file path
-     */
-    public void handleExportHtml(String outputPath) {
-        try {
-            HtmlReportWriter writer = new HtmlReportWriter();
-
-
-            writer.writeReport(outputPath, mainRepository);
-        } catch (IOException e) {
-            System.err.println("Error writing report: " + e.getMessage());
-        }
-    }
-
+   
     /**
      * Shows help information.
      */
