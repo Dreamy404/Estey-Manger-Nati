@@ -1,6 +1,6 @@
-package io;
+package io.Formatter;
 
-public class HTMLFormatter {
+public class HTMLFormatter implements Formatter{
     public String header(){
         return "<!DOCTYPE html>\n"+
                "<html>\n<head>\n"+
@@ -56,11 +56,20 @@ public class HTMLFormatter {
                "<tr><th>Date</th><th>Category</th><th>Amount</th><th>Notes</th></tr>\n";
     }
 
+    public String recentEntriesLineFormat(){
+        return "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>\n";
+    }
+
     public String recentEntriesEnd(){
         return "</table>\n";
     }
 
     public String footer(){
         return "</body>\n</html>\n";
+    }
+
+    public String bar(double value, double maxValue){
+        int barWidth = (int) Math.round((value * 200) / maxValue);
+        return String.format("<div class=\"bar\" style=\"width: %dpx;\"></div>", barWidth);
     }
 }
