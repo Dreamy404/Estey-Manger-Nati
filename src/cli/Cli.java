@@ -1,8 +1,6 @@
 package cli;
 
 import java.util.Scanner;
-
-import io.ReportWriter;
 import io.FormatterFactory.HTMLFormatterFactory;
 import io.FormatterFactory.TxtFormatterFactory;
 

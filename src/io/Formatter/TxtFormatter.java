@@ -45,7 +45,7 @@ public class TxtFormatter implements Formatter{
 
     @Override
     public String grandTotalFormat() {
-        String fromatStr=TextUtils.separator(60) + "\n"+"GRAND TOTAL: %s\n"+"\n";
+        String fromatStr=TextUtils.separator(60) + "\n"+"GRAND TOTAL: %s\n"+TextUtils.separator(60)+"\n";
         return fromatStr;
     }
 

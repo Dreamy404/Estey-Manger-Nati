@@ -26,9 +26,5 @@ public class Main {
         }
         
         cli.start();
-        //to check if adding two cli causes any problem
-        //Chceking shows having multiple Cli causes problem. So we make the cli singleton
-        // Cli cli2 =new Cli(commandHandler);
-        // cli2.start();
     }
 }

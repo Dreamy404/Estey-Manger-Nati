@@ -34,7 +34,7 @@ public class ReportWriter {
             writeCategoryBreakdown(writer, summarizer);
             writeGrandTotal(writer, summarizer);
             writeRecentEntries(writer, allExpenses);
-            writeHtmlFooter(writer);
+            writeFooter(writer);
         }
 
         System.out.println(formatter.getFormat()+" report written to: " + filePath);
@@ -108,7 +108,7 @@ public class ReportWriter {
         writer.write(formatter.recentEntriesEnd());
     }
 
-    private void writeHtmlFooter(BufferedWriter writer) throws IOException {
+    private void writeFooter(BufferedWriter writer) throws IOException {
         writer.write(formatter.footer());
     }
 }
